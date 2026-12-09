@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 Cream N Sugar, Hardoi. All rights reserved.
+  No part of this website's code, design or content may be copied, reused or
+  adapted without written permission. See the LICENSE file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Cream N Sugar, Hardoi. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Cream N Sugar · Cafe & Restaurant, Hardoi</title>
+<meta name="description" content="Cream N Sugar — a cosy cafe & restaurant on Shahjahanpur Road, Hardoi. Cold coffee, shakes, pizza, momos, dosa, Chinese and North Indian. Open daily 11 AM – 11 PM. Parties & celebrations.">
+<meta name="theme-color" content="#1f3936">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lato:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#f6f1ea; --paper:#fbf7f0; --card:#fdf9f2;
+  --ink:#34474a; --ink-soft:#5f7173; --teal:#1f3936; --teal-2:#2b4c48;
+  --mint:#a8cdc2; --facade:#d5e6e0; --tan:#b98b57; --tan-2:#c9a171; --blush:#e7a9a3;
+  --line:rgba(52,71,74,.18);
+  --serif:"Cormorant Garamond",Cormorant,Georgia,serif;
+  --sans:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--parchment);color:var(--ink);line-height:1.65;font-size:16px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px}
+.label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--tan);font-weight:700}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--teal)}
+h2{font-size:40px;margin:14px 0 16px}
+h2 em,h1 em,.q em{font-style:italic;color:var(--tan)}
+p.lead{color:var(--ink-soft)}
+section{padding:84px 0;position:relative;scroll-margin-top:60px}
+
+/* surfaces */
+.facade{background-color:var(--facade);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 1px,transparent 1px 8px)}
+.parch-2{background:#efe7da}
+
+/* links / buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;background:var(--tan);color:#fff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;border-radius:2px;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.teal{background:var(--teal)}
+.ul{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:8px 0;border-bottom:1px solid currentColor}
+.chev{width:10px;height:10px;flex:none}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,box-shadow .35s}
+.hdr .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 18px;max-width:1100px;margin:0 auto}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:6px;justify-self:start;color:#fff}
+.burger i{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .3s}
+.burger i:last-child{width:14px}
+.hdr .menu-btn{justify-self:end;font-size:11px;letter-spacing:.22em;font-weight:700;padding:10px 14px;border:1px solid rgba(255,255,255,.7);color:#fff;background:rgba(255,255,255,.06)}
+.hdr.solid{background:rgba(246,241,234,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hdr.solid .burger{color:var(--teal)}
+.hdr.solid .menu-btn{color:#fff;background:var(--teal);border-color:var(--teal)}
+
+/* logo (recreated in SVG from the cafe's own badge) */
+.logo{width:50px;height:50px;display:block}
+.logo text{font-family:Pacifico,cursive}
+
+/* ---------- drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:70;background:var(--parchment);transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:18px 22px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center}
+.drawer .x{width:44px;height:44px;font-size:30px;line-height:1;color:var(--teal);font-family:var(--serif)}
+.drawer nav{margin:40px 0 auto}
+.drawer nav a{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:36px;color:var(--teal)}
+.drawer nav a small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--tan);width:30px}
+.drawer .foot{margin-top:30px;font-size:14px;color:var(--ink-soft)}
+.drawer .foot a{display:block;padding:4px 0}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0;color:#fff;overflow:hidden;background:var(--teal)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,32,30,.55) 0%,rgba(18,32,30,.25) 30%,rgba(18,32,30,.88) 78%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:48px;padding-top:120px}
+.hero .where{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.hero .script{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--tan-2);margin-top:18px}
+.hero h1{color:#fff;font-size:clamp(48px,14vw,76px);margin:4px 0 18px;font-weight:500}
+.hero h1 em{color:var(--tan-2)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(24px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p{font-size:16px;opacity:.9;max-width:32ch}
+.hero .acts{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.hero .ul{color:#fff}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:13px;opacity:.9;width:100%}
+.rating .stars{color:var(--tan-2);letter-spacing:2px}
+
+/* ---------- awning + marquee ---------- */
+.awning{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--mint) 0 30px,var(--paper) 30px 60px);border-top:10px solid var(--teal);z-index:3}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;
+  background:radial-gradient(circle at 15px 0,var(--mint) 14.5px,transparent 15px) 0 0/60px 15px repeat-x,
+             radial-gradient(circle at 45px 0,var(--paper) 14.5px,transparent 15px) 0 0/60px 15px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.08))}
+.marquee{background:var(--paper);overflow:hidden;padding:26px 0 16px;border-bottom:1px solid var(--line)}
+.marquee .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--teal);white-space:nowrap;padding:0 18px;display:flex;align-items:center;gap:36px}
+.marquee span b{font-style:normal;color:var(--tan);font-size:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- arch frames ---------- */
+.arch{border-radius:999px 999px 6px 6px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px -22px rgba(31,57,54,.55);background:#c7d8d2;aspect-ratio:3/4}
+.arch img{width:100%;height:100%;object-fit:cover}
+.cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cap b{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.cap i{font-family:var(--serif);color:var(--ink-soft)}
+
+/* ---------- story ---------- */
+.story .arch{margin:34px 0 0}
+.story .next{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.story .next h3{font-size:30px;margin:8px 0 8px}
+.story .next h3 em{color:var(--tan)}
+
+/* ---------- quote ---------- */
+.q{font-family:var(--serif);font-size:32px;line-height:1.3;text-align:center;color:var(--teal);font-weight:500}
+.q .pic{display:inline-block;width:52px;height:38px;border-radius:999px;overflow:hidden;vertical-align:middle;margin:0 4px;border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);transform:translateY(-3px)}
+.q .pic img{width:100%;height:100%;object-fit:cover}
+.sig{display:block;text-align:center;margin-top:26px;font-family:var(--serif);font-style:italic;color:var(--ink-soft)}
+
+/* ---------- reasons cards ---------- */
+.cards{display:grid;gap:26px;margin-top:34px}
+.rcard{position:relative;background:var(--card);padding:34px 26px 30px;text-align:center;box-shadow:0 18px 30px -22px rgba(31,57,54,.6);outline:1px solid rgba(185,139,87,.5);outline-offset:-10px}
+.rcard:nth-child(odd){transform:rotate(-1.6deg)}
+.rcard:nth-child(even){transform:rotate(1.4deg)}
+.rcard .no{position:absolute;top:22px;left:24px;font-family:var(--serif);font-size:13px;color:var(--tan);letter-spacing:.1em}
+.rcard .ico{width:76px;height:76px;border-radius:50%;background:var(--teal);color:var(--tan-2);display:grid;place-items:center;margin:8px auto 18px;box-shadow:0 0 0 5px var(--card),0 0 0 6px rgba(185,139,87,.5)}
+.rcard .ico svg{width:36px;height:36px}
+.rcard h3{font-size:28px;margin-bottom:8px}
+.rcard p{color:var(--ink-soft);font-size:15px;max-width:28ch;margin:0 auto}
+
+/* ---------- favourites (real photos) ---------- */
+.favs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;padding:6px 22px 20px;scrollbar-width:none}
+.favs::-webkit-scrollbar{display:none}
+.fav{flex:0 0 72%;max-width:300px;scroll-snap-align:start}
+.fav .frame{background:#fff;padding:8px 8px 0;box-shadow:0 14px 28px -20px rgba(31,57,54,.7)}
+.fav .frame div{aspect-ratio:4/5;overflow:hidden;background:#dfe9e5}
+.fav .frame img{width:100%;height:100%;object-fit:cover}
+.fav .frame::after{content:"";display:block;height:8px}
+.fav small{display:block;margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);font-weight:700}
+.fav b{font-family:var(--serif);font-weight:500;font-size:23px;color:var(--teal);display:block;line-height:1.2}
+.carousel-ui{display:flex;align-items:center;gap:16px;padding:0 22px;max-width:560px;margin:0 auto}
+.bar{flex:1;height:1px;background:var(--line);position:relative}
+.bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--teal);width:20%;transition:left .2s}
+.arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal)}
+
+/* ---------- menu ---------- */
+.mbook{position:relative;overflow:hidden;color:#f3dfbb;text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 55%,#1d322f 0%,#12211f 55%,#0b1413 100%)}
+.mbook .label{color:var(--tan-2)}
+.mbook h2{color:#f6e6c6}
+.mbook h2 em{color:var(--tan-2)}
+.mbook .lead{color:rgba(243,223,187,.72);max-width:32ch;margin:0 auto}
+.fl{position:absolute;width:6px;height:6px;border-radius:50%;background:#f1ffb0;pointer-events:none;
+  box-shadow:0 0 6px 2px rgba(225,255,140,.9),0 0 18px 6px rgba(200,240,110,.35);
+  animation:fly var(--d,14s) ease-in-out infinite alternate,blink var(--b,3s) ease-in-out infinite}
+@keyframes fly{0%{transform:translate(0,0)}33%{transform:translate(var(--x1),var(--y1))}66%{transform:translate(var(--x2),var(--y2))}100%{transform:translate(var(--x3),var(--y3))}}
+@keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}
+.minibook{display:block;width:190px;height:270px;margin:40px auto 34px;perspective:1100px;position:relative}
+.minibook .pg,.minibook .cv{position:absolute;inset:0;border-radius:3px 9px 9px 3px}
+.minibook .pg{background:linear-gradient(90deg,rgba(60,40,10,.16),transparent 10%),#f7f0e3;
+  box-shadow:2px 2px 0 #e3d8c2,4px 4px 0 #d3c6ad,0 30px 50px -18px rgba(0,0,0,.85);padding:22px 18px 0 24px;text-align:left}
+.minibook .pg b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:var(--teal);text-align:center;margin-bottom:10px}
+.minibook .pg span{display:flex;gap:6px;align-items:baseline;font-family:var(--serif);font-size:13.5px;font-weight:600;color:var(--teal);padding:3px 0}
+.minibook .pg span i{flex:1;border-bottom:1px dotted rgba(47,63,62,.35)}
+.minibook .pg span em{font-style:italic;color:var(--tan)}
+.minibook .cv{transform-origin:left center;background:radial-gradient(ellipse at 30% 20%,#2d4f4a,#1f3936 55%,#152826);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backface-visibility:hidden;
+  animation:openbook 5.5s cubic-bezier(.45,0,.2,1) infinite;box-shadow:inset 0 0 0 9px #1f3936,inset 0 0 0 10px rgba(226,194,143,.6)}
+.minibook .cv .logo{width:58px;height:58px}
+.minibook .cv b{font-family:var(--serif);font-weight:500;font-size:22px;color:#f3dfbb}
+.minibook .cv i{font-family:var(--serif);color:var(--tan-2);font-size:15px}
+@keyframes openbook{0%,18%{transform:rotateY(0)}48%,70%{transform:rotateY(-128deg)}96%,100%{transform:rotateY(0)}}
+.minibook:active{transform:scale(.97)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.jump a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:9px 12px;border:1px solid rgba(226,194,143,.35);color:#f3dfbb;transition:background .2s}
+.jump a:active{background:rgba(226,194,143,.18)}
+.mbook .btn{margin-top:4px}
+.see{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--tan)}
+.fav .see{margin-top:8px}
+a.chef-row{color:inherit}
+.marquee a{display:flex;align-items:center;gap:36px}
+.fab{padding:0 6px 0 18px!important;gap:12px!important}
+.fab .ph{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.fab .ph svg{width:18px;height:18px}
+
+/* ---------- occasions ---------- */
+.occ ul{list-style:none;margin:26px 0 30px;border-top:1px solid var(--line)}
+.occ li{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px;color:var(--teal)}
+.occ li i{font-size:13px;color:var(--tan);font-style:normal;font-family:var(--sans);letter-spacing:.14em}
+.occ .arch{margin-top:40px;aspect-ratio:4/5}
+
+/* ---------- kitchen ---------- */
+.chefs{margin-top:28px;display:grid;gap:0;border-top:1px solid var(--line)}
+.chefs div{display:grid;grid-template-columns:64px 1fr;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)}
+.chefs b{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--tan);font-weight:500}
+.chefs h3{font-size:25px}
+.chefs p{font-size:14px;color:var(--ink-soft)}
+.clean{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-soft)}
+
+/* ---------- visit ---------- */
+.addr{margin-top:30px}
+.addr .row{padding:18px 0;border-bottom:1px solid var(--line)}
+.addr .row small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--tan);font-weight:700;margin-bottom:4px}
+.addr .row strong{font-weight:400;font-size:16px}
+.addr .row a{border-bottom:1px solid var(--line)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin-left:8px}
+.status i{width:7px;height:7px;border-radius:50%;background:#4f9a73}
+.status.closed i{background:#c56b5f}
+.map{margin-top:34px;border-radius:999px 999px 6px 6px;overflow:hidden;border:6px solid #fff;aspect-ratio:3/4;box-shadow:0 18px 40px -22px rgba(31,57,54,.55);background:#c7d8d2}
+.map iframe{width:100%;height:100%;border:0;filter:saturate(.7) sepia(.12)}
+.visit .acts{display:flex;gap:22px;align-items:center;margin-top:28px;flex-wrap:wrap}
+
+/* ---------- instagram ---------- */
+.ig{text-align:center}
+.ig h2{font-size:34px}
+.iggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:28px}
+.iggrid a{aspect-ratio:1;overflow:hidden;background:var(--facade)}
+.iggrid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.iggrid a:active img{transform:scale(1.05)}
+
+/* ---------- footer ---------- */
+footer{background:var(--teal);color:rgba(255,255,255,.75);padding:60px 0 calc(110px + env(safe-area-inset-bottom));text-align:center}
+footer .logo{width:84px;height:84px;margin:0 auto 18px}
+footer .thanks{font-family:var(--serif);font-style:italic;font-size:26px;color:#fff}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:24px 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+footer small{font-size:12px;opacity:.6}
+
+/* ---------- floating call ---------- */
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 16px;border-radius:999px;background:var(--teal);color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;box-shadow:0 14px 30px -12px rgba(31,57,54,.8);transform:translateY(120px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.fab.show{transform:none}
+.fab svg{width:20px;height:20px;color:var(--tan-2)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rcard.rv.in:nth-child(odd){transform:rotate(-1.6deg)}
+.rcard.rv.in:nth-child(even){transform:rotate(1.4deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 .w{opacity:1;transform:none}}
+
+@media(min-width:900px){
+  .wrap{max-width:680px}
+  .cards{grid-template-columns:1fr 1fr}
+  .favs{justify-content:safe center}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="49" fill="#e7a9a3"/>
+      <circle cx="50" cy="50" r="45.5" fill="#2e2725"/>
+      <text x="50" y="40" text-anchor="middle" font-size="17" fill="#fff">Cream</text>
+      <line x1="20" y1="51" x2="40" y2="51" stroke="#fff" stroke-width="1"/>
+      <line x1="60" y1="51" x2="80" y2="51" stroke="#fff" stroke-width="1"/>
+      <text x="50" y="57" text-anchor="middle" font-size="13" fill="#7fc79a">N</text>
+      <text x="50" y="76" text-anchor="middle" font-size="17" fill="#fff">Sugar</text>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.6 15a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z"/><path d="M6.6 9h10.8"/><path d="m14 4 3-2.5"/></symbol>
+    <symbol id="i-slice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6c5.5-3 12.5-3 18 0L12 21z"/><circle cx="10" cy="9" r="1.2"/><circle cx="14.5" cy="11" r="1.2"/><circle cx="12" cy="14.5" r="1"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 11c0-3 1-5 3-7M13 11c0-3 1.5-5 4-7"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M2 4v6M2 7h0M22 4v16"/></symbol>
+    <symbol id="i-dumpling" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c0-5 4-9 9-9s9 4 9 9z"/><path d="M12 7v3M8 8.5l1 2.5M16 8.5l-1 2.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.6-7-6.5C5 10 9 8 9 3c3 2 4 4 4 6 1-1 1.5-2 1.5-3 2.5 2 4.5 5 4.5 8.5 0 3.9-3 6.5-7 6.5z"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></symbol>
+    <symbol id="i-sandwich" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 12 5l9 13z"/><path d="M6 14h12"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m3 1 4 4-4 4"/></symbol>
+  </defs>
+</svg>
+
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <div class="in">
+    <button class="burger" id="openNav" aria-label="Open navigation"><i></i><i></i></button>
+    <a href="#top" aria-label="Cream N Sugar — home"><svg class="logo"><use href="#logo"/></svg></a>
+    <a class="menu-btn" href="menu.html">MENU</a>
+  </div>
+</header>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="top">
+    <svg class="logo"><use href="#logo"/></svg>
+    <button class="x" id="closeNav" aria-label="Close navigation">×</button>
+  </div>
+  <nav>
+    <a href="#story"><small>Nº 1</small>Our story</a>
+    <a href="menu.html"><small>Nº 2</small>The menu ✦</a>
+    <a href="#favourites"><small>Nº 3</small>Favourites</a>
+    <a href="#occasions"><small>Nº 4</small>Parties</a>
+    <a href="#visit"><small>Nº 5</small>Visit us</a>
+  </nav>
+  <div class="foot">
+    <a href="tel:+918423818163">+91 84238 18163</a>
+    <a href="mailto:creamnsugar122020@gmail.com">creamnsugar122020@gmail.com</a>
+    <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener">Instagram · @creamnsugarofficial</a>
+  </div>
+</div>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero">
+  <div class="bg"><img data-p="interior2" alt="Cream N Sugar dining room with rattan chairs, a fairy-light tree and photo frames" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="where">Hardoi · Shahjahanpur Road</div>
+    <div class="script">Cafe &amp; Restaurant, since 2020</div>
+    <h1 id="h1">Coffee, comfort &amp; a little <em>sugar</em></h1>
+    <p>Cold coffee in tall glasses, pizza from the oven, dosa, momos and paneer tikka — and a rattan chair for as long as you like.</p>
+    <div class="acts">
+      <a class="btn" href="menu.html">Open the menu <svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="ul" href="#visit">Find us <svg class="chev"><use href="#i-chev"/></svg></a>
+    </div>
+    <div class="rating"><span class="stars">★★★★★</span><span><b>4.4</b> on Google · 377 reviews</span></div>
+  </div>
+</section>
+
+<div class="awning" aria-hidden="true"></div>
+<div class="marquee"><div class="track" id="mq"></div></div>
+
+<!-- Story -->
+<section class="story facade" id="story">
+  <div class="wrap">
+    <div class="label rv">Our story</div>
+    <h2 class="rv">A small-town cafe with a <em>big heart</em></h2>
+    <p class="lead rv">Cream N Sugar began in 2020 as a dream of Mrs. Astha Srivastava — to give Hardoi a cafe its people could feel proud of. Good coffee, honest food, and a room that feels like a friend's living room.</p>
+    <div class="rv">
+      <div class="arch"><img data-p="interior1" alt="The original Cream N Sugar cafe with rattan chairs" loading="lazy"></div>
+      <div class="cap"><b>Where it began</b><i>2020</i></div>
+    </div>
+    <div class="next rv">
+      <div class="label">The next chapter</div>
+      <h3>A bigger home, <em>2025</em></h3>
+      <p class="lead">We moved down the road into a much larger space — now a full restaurant, with more tables, room for celebrations and easy parking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section>
+  <div class="wrap">
+    <p class="q rv">Pull up a rattan chair, order a <span class="pic"><img data-p="coldCoffee" alt=""></span> <em>cold coffee</em>, and stay until the <span class="pic"><img data-p="interior2" alt=""></span> fairy lights come on.</p>
+    <span class="sig rv">— the Cream N Sugar way</span>
+  </div>
+</section>
+
+<!-- Reasons -->
+<section class="parch-2">
+  <div class="wrap">
+    <div class="label rv">Why Hardoi keeps coming back</div>
+    <h2 class="rv">Four reasons to order <em>one more</em></h2>
+    <div class="cards">
+      <div class="rcard rv"><span class="no">Nº I</span><div class="ico"><svg><use href="#i-plate"/></svg></div><h3>150 dishes</h3><p>From masala chai to sizzlers, dosa to pizza — one menu for every craving.</p><a class="see" href="menu.html">Browse the menu <svg class="chev"><use href="#i-chev"/></svg></a></div>
+      <div class="rcard rv"><span class="no">Nº II</span><div class="ico"><svg><use href="#i-flame"/></svg></div><h3>Three specialist chefs</h3><p>Barbecue &amp; South Indian, Chinese &amp; Continental, and North Indian — each cooked by its own expert.</p></div>
+      <div class="rcard rv"><span class="no">Nº III</span><div class="ico"><svg><use href="#i-glass"/></svg></div><h3>Made for celebrating</h3><p>Haldi, mehndi, engagements, birthdays — we decorate, you celebrate.</p></div>
+      <div class="rcard rv"><span class="no">Nº IV</span><div class="ico"><svg><use href="#i-cup"/></svg></div><h3>Space &amp; parking</h3><p>Our new home has room to spread out, and plenty of parking outside.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Favourites (real photos from Google Maps) -->
+<section id="favourites" style="padding-bottom:60px">
+  <div class="wrap">
+    <div class="label rv">From our tables</div>
+    <h2 class="rv">House <em>favourites</em></h2>
+  </div>
+  <div class="favs" id="favs">
+    <a class="fav" href="menu.html#coffee-tea"><div class="frame"><div><img data-p="coldCoffee" alt="Two glasses of cold coffee with chocolate drizzle" loading="lazy"></div></div><small>Cold coffee</small><b>Regular Cold Coffee</b><span class="see">See it in the menu <svg class="chev"><use href="#i-chev"/></svg></span></a>
+    <a class="fav" href="menu.html#pizza-pasta"><div class="frame"><div><img data-p="pizzaCoffee" alt="Loaded veg pizza with cold coffee" loading="lazy"></div></div><small>Pizza</small><b>Veggie Supreme Pizza</b><span class="see">See it in the menu <svg class="chev"><use href="#i-chev"/></svg></span></a>
+    <a class="fav" href="menu.html#momos-rolls"><div class="frame"><div><img data-p="momosShake" alt="Momos with Oreo shakes" loading="lazy"></div></div><small>Momos &amp; shakes</small><b>Momos with Oreo Cold Coffee</b><span class="see">See it in the menu <svg class="chev"><use href="#i-chev"/></svg></span></a>
+    <a class="fav" href="menu.html#shakes-mocktails"><div class="frame"><div><img data-p="mojito" alt="Two mint mojitos" loading="lazy"></div></div><small>Mocktails</small><b>Mint Mojito</b><span class="see">See it in the menu <svg class="chev"><use href="#i-chev"/></svg></span></a>
+    <a class="fav" href="menu.html#pizza-pasta"><div class="frame"><div><img data-p="pizzaPasta" alt="Pizza and red sauce pasta" loading="lazy"></div></div><small>Italian</small><b>Pizza &amp; Pasta</b><span class="see">See it in the menu <svg class="chev"><use href="#i-chev"/></svg></span></a>
+    <a class="fav" href="menu.html#chinese"><div class="frame"><div><img data-p="noodles" alt="Noodles, fries and cold coffee" loading="lazy"></div></div><small>Chinese</small><b>Hakka Noodles</b><span class="see">See it in the menu <svg class="chev"><use href="#i-chev"/></svg></span></a>
+  </div>
+  <div class="carousel-ui">
+    <div class="bar"><i id="favbar"></i></div>
+    <button class="arw" data-d="-1" aria-label="Previous"><svg class="chev" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
+    <button class="arw" data-d="1" aria-label="Next"><svg class="chev"><use href="#i-chev"/></svg></button>
+  </div>
+</section>
+
+<!-- Menu teaser: the full menu lives in menu.html (the flip-book) -->
+<section class="mbook" id="menu">
+  <i class="fl" style="left:8%;top:18%;--d:13s;--b:2.6s;--x1:30px;--y1:-20px;--x2:60px;--y2:10px;--x3:20px;--y3:40px"></i><i class="fl" style="left:22%;top:70%;--d:16s;--b:3.4s;--x1:-20px;--y1:-40px;--x2:30px;--y2:-60px;--x3:50px;--y3:-20px"></i><i class="fl" style="left:38%;top:10%;--d:12s;--b:2.2s;--x1:40px;--y1:30px;--x2:-10px;--y2:50px;--x3:30px;--y3:80px"></i><i class="fl" style="left:62%;top:22%;--d:15s;--b:3.1s;--x1:-40px;--y1:20px;--x2:-70px;--y2:-10px;--x3:-30px;--y3:30px"></i><i class="fl" style="left:80%;top:60%;--d:14s;--b:2.8s;--x1:-30px;--y1:-30px;--x2:-60px;--y2:10px;--x3:-20px;--y3:40px"></i><i class="fl" style="left:90%;top:12%;--d:17s;--b:3.7s;--x1:-50px;--y1:40px;--x2:-20px;--y2:70px;--x3:-60px;--y3:20px"></i><i class="fl" style="left:14%;top:46%;--d:18s;--b:2.4s;--x1:40px;--y1:10px;--x2:20px;--y2:-30px;--x3:60px;--y3:-10px"></i><i class="fl" style="left:52%;top:86%;--d:13s;--b:3.2s;--x1:-30px;--y1:-40px;--x2:20px;--y2:-60px;--x3:-10px;--y3:-30px"></i><i class="fl" style="left:72%;top:80%;--d:16s;--b:2.7s;--x1:30px;--y1:-20px;--x2:-10px;--y2:-50px;--x3:40px;--y3:-30px"></i><i class="fl" style="left:30%;top:32%;--d:15s;--b:3.5s;--x1:-20px;--y1:30px;--x2:30px;--y2:40px;--x3:-10px;--y3:60px"></i><i class="fl" style="left:86%;top:38%;--d:12s;--b:2.3s;--x1:-40px;--y1:-10px;--x2:-20px;--y2:30px;--x3:-60px;--y3:10px"></i><i class="fl" style="left:46%;top:56%;--d:19s;--b:4s;--x1:30px;--y1:-30px;--x2:-30px;--y2:-20px;--x3:20px;--y3:20px"></i>
+  <div class="wrap" style="position:relative">
+    <div class="label rv">The menu</div>
+    <h2 class="rv">150 dishes, one little <em>book</em></h2>
+    <p class="lead rv">Turn the pages with your finger, by firefly light — just like the menu on our tables.</p>
+    <a class="minibook rv" href="menu.html" aria-label="Open the menu book">
+      <span class="pg"><b>Contents</b><span>Coffee &amp; Tea<i></i><em>2</em></span><span>Shakes &amp; Mocktails<i></i><em>3</em></span><span>Pizza &amp; Pasta<i></i><em>5</em></span><span>Momos &amp; Rolls<i></i><em>8</em></span><span>South Indian<i></i><em>10</em></span><span>Chinese<i></i><em>11</em></span><span>Indian Mains<i></i><em>16</em></span></span>
+      <span class="cv"><svg class="logo"><use href="#logo"/></svg><b>Cream N Sugar</b><i>The Menu</i></span>
+    </a>
+    <a class="btn rv" href="menu.html">Open the menu <svg class="chev"><use href="#i-chev"/></svg></a>
+    <div class="jump rv">
+      <a href="menu.html#coffee-tea">Coffee</a><a href="menu.html#shakes-mocktails">Mocktails</a><a href="menu.html#pizza-pasta">Pizza</a><a href="menu.html#momos-rolls">Momos</a><a href="menu.html#south-indian">Dosa</a><a href="menu.html#chinese">Chinese</a><a href="menu.html#barbecue-sizzlers">Barbecue</a><a href="menu.html#indian-mains">Indian mains</a>
+    </div>
+  </div>
+</section>
+
+<!-- Occasions -->
+<section class="facade occ" id="occasions">
+  <div class="wrap">
+    <div class="label rv">Celebrations</div>
+    <h2 class="rv">Make an <em>occasion</em> of it</h2>
+    <p class="lead rv">We host theme parties for every kind of celebration. Tell us the day — we'll take care of the décor and the food.</p>
+    <ul class="rv">
+      <li>Haldi <i>Nº 1</i></li>
+      <li>Mehndi <i>Nº 2</i></li>
+      <li>Engagement <i>Nº 3</i></li>
+      <li>Birthday <i>Nº 4</i></li>
+      <li>Theme parties <i>Nº 5</i></li>
+    </ul>
+    <a class="btn teal rv" href="tel:+918423818163">Call to book <svg class="chev"><use href="#i-chev"/></svg></a>
+    <div class="arch rv"><img data-p="spread" alt="A table full of dishes and mocktails at Cream N Sugar" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- Kitchen -->
+<section>
+  <div class="wrap">
+    <div class="label rv">The kitchen</div>
+    <h2 class="rv">Three chefs, <em>one</em> kitchen</h2>
+    <div class="chefs rv">
+      <a class="chef-row" href="menu.html#barbecue-sizzlers" style="display:grid;grid-template-columns:64px 1fr;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)"><b>i.</b><span><h3>Barbecue &amp; South Indian</h3><p>Paneer tikka, malai chaap, masala dosa, idli sambhar</p><span class="see">Their dishes <svg class="chev"><use href="#i-chev"/></svg></span></span></a>
+      <a class="chef-row" href="menu.html#chinese" style="display:grid;grid-template-columns:64px 1fr;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)"><b>ii.</b><span><h3>Chinese &amp; Continental</h3><p>Hakka noodles, momos, chilli paneer, pizza, pasta</p><span class="see">Their dishes <svg class="chev"><use href="#i-chev"/></svg></span></span></a>
+      <a class="chef-row" href="menu.html#indian-mains" style="display:grid;grid-template-columns:64px 1fr;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)"><b>iii.</b><span><h3>North Indian</h3><p>Paneer butter masala, dal makhani, malai kofta, naan</p><span class="see">Their dishes <svg class="chev"><use href="#i-chev"/></svg></span></span></a>
+    </div>
+    <p class="clean rv">…and a kitchen we keep spotless, every single day.</p>
+  </div>
+</section>
+
+<!-- Visit -->
+<section class="parch-2 visit" id="visit">
+  <div class="wrap">
+    <div class="label rv">Visit us</div>
+    <h2 class="rv">Come <em>say hello</em></h2>
+    <div class="addr rv">
+      <div class="row"><small>Address</small><strong>After Charauli Puliya, Shahjahanpur Road, Azad Nagar, Hardoi, Uttar Pradesh 241001</strong></div>
+      <div class="row"><small>Hours</small><strong>Monday – Sunday · 11 AM – 11 PM</strong><span class="status" id="status"><i></i><span></span></span></div>
+      <div class="row"><small>Call</small><strong><a href="tel:+918423818163">+91 84238 18163</a></strong></div>
+      <div class="row"><small>Write</small><strong><a href="mailto:creamnsugar122020@gmail.com">creamnsugar122020@gmail.com</a></strong></div>
+    </div>
+    <div class="acts rv">
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=27.4179883,80.1228611" target="_blank" rel="noopener">Get directions <svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="ul" href="tel:+918423818163">Call us <svg class="chev"><use href="#i-chev"/></svg></a>
+    </div>
+    <div class="map rv"><iframe title="Cream N Sugar on Google Maps" loading="lazy" src="https://maps.google.com/maps?hl=en&q=27.4179883,80.1228611&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<!-- Instagram -->
+<section class="ig">
+  <div class="wrap">
+    <div class="label rv">Follow along</div>
+    <h2 class="rv"><a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener">@creamnsugarofficial</a></h2>
+    <div class="iggrid rv">
+      <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener"><img data-p="mojito" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener"><img data-p="pizzaPasta" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener"><img data-p="interior1" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener"><img data-p="momosShake" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener"><img data-p="coldCoffee" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener"><img data-p="noodles" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="logo"><use href="#logo"/></svg>
+  <div class="thanks">Thanks for visiting</div>
+  <nav><a href="#story">Story</a><a href="menu.html">Menu</a><a href="#occasions">Parties</a><a href="#visit">Visit</a><a href="https://www.instagram.com/creamnsugarofficial/" target="_blank" rel="noopener">Instagram</a></nav>
+  <small>© <span id="yr"></span> Cream N Sugar · Hardoi · All rights reserved</small>
+</footer>
+
+<script src="menu-data.js"></script>
+
+<div class="fab" id="fab"><a href="menu.html" style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>Menu</a><a class="ph" href="tel:+918423818163" aria-label="Call Cream N Sugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></div>
+
+<script>
+document.querySelectorAll('img[data-p]').forEach(i => { i.referrerPolicy = 'no-referrer'; i.src = photo(i.dataset.p); i.onerror = () => i.style.opacity = 0; });
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Marquee ---------- */
+const words = ["Cold coffee","Masala dosa","Paneer tikka","Oreo shake","Hakka noodles","Mint mojito","Farm house pizza","Malai kofta","Pan fried momo","Masala chai"];
+const sec = {"Cold coffee":"coffee-tea","Masala dosa":"south-indian","Paneer tikka":"barbecue-sizzlers","Oreo shake":"coffee-tea","Hakka noodles":"chinese","Mint mojito":"shakes-mocktails","Farm house pizza":"pizza-pasta","Malai kofta":"indian-mains","Pan fried momo":"momos-rolls","Masala chai":"coffee-tea"};
+const run = words.map(w => `<span><a href="menu.html#${sec[w]}">${w}</a><b>✦</b></span>`).join('');
+$('#mq').innerHTML = run + run;
+
+/* ---------- Hero title word reveal ---------- */
+(() => {
+  const h = $('#h1'); let d = 0.15;
+  [...h.childNodes].forEach(node => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(t => {
+        if (!t.trim()) { frag.appendChild(document.createTextNode(t)); return; }
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = t; s.style.animationDelay = (d += .09) + 's'; frag.appendChild(s);
+      });
+      node.replaceWith(frag);
+    } else { node.classList.add('w'); node.style.animationDelay = (d += .09) + 's'; }
+  });
+})();
+
+/* ---------- Drawer ---------- */
+const drawer = $('#drawer');
+const setNav = o => { drawer.classList.toggle('open', o); drawer.setAttribute('aria-hidden', !o); document.body.style.overflow = o ? 'hidden' : ''; };
+$('#openNav').onclick = () => setNav(true);
+$('#closeNav').onclick = () => setNav(false);
+drawer.querySelectorAll('nav a').forEach(a => a.onclick = () => setNav(false));
+
+/* ---------- Header + call button on scroll ---------- */
+const hdr = $('#hdr'), fab = $('#fab');
+const onScroll = () => {
+  hdr.classList.toggle('solid', scrollY > innerHeight * 0.7);
+  fab.classList.toggle('show', scrollY > innerHeight * 0.9);
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- Favourites carousel ---------- */
+const favs = $('#favs'), favbar = $('#favbar');
+const upd = () => { const max = favs.scrollWidth - favs.clientWidth; const p = max ? favs.scrollLeft / max : 0; favbar.style.left = (p * 80) + '%'; };
+favs.addEventListener('scroll', upd, {passive:true});
+document.querySelectorAll('.arw').forEach(b => b.onclick = () => favs.scrollBy({left: +b.dataset.d * favs.querySelector('.fav').offsetWidth, behavior:'smooth'}));
+
+/* ---------- Open / closed (India time) ---------- */
+(() => {
+  const h = +new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date());
+  const open = h >= 11 && h < 23, s = $('#status');
+  s.classList.toggle('closed', !open);
+  s.lastElementChild.textContent = open ? 'Open now' : 'Closed now';
+})();
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
