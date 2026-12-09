@@ -128,7 +128,7 @@ label.lb{display:block;font-size:11px;letter-spacing:.12em;text-transform:upperc
     <svg class="logo"><use href="#logo"/></svg>
     <h1>Menu admin</h1>
     <p>Edit dishes and prices on the Cream N Sugar menu.</p>
-    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <input class="field" id="user" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" required style="margin-bottom:10px">
     <input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
     <button class="btn pri" id="loginBtn" type="submit">Sign in</button>
     <div class="err" id="loginErr" role="alert"></div>
@@ -170,6 +170,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const API = '/api/menu';
 
 let pw = sessionStorage.getItem('cns-admin') || '';
+let user = sessionStorage.getItem('cns-admin-user') || '';
 let state = null;     // [{tag, icon, tint, photo, line, cats:[{name, items:[{name, price, img, was}]}]}]
 let original = '';    // JSON of the menu as loaded, to detect changes
 let origCount = 0;
@@ -195,7 +196,7 @@ function toMenu(st) {
 
 /* ---------- talking to the server ---------- */
 async function api(method, body) {
-  const r = await fetch(API, {method, headers: {'x-admin-password': pw, ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'});
+  const r = await fetch(API, {method, headers: {'x-admin-user': user, 'x-admin-password': pw, ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'});
   let j = {};
   try { j = await r.json(); } catch (e) { j = {error: r.status === 404 ? 'The admin service is not available here. It only works on the live Vercel site.' : 'Unexpected reply from the server.'}; }
   return {status: r.status, ...j};
@@ -204,14 +205,14 @@ async function api(method, body) {
 /* ---------- login ---------- */
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  pw = $('pw').value;
+  user = $('user').value.trim(); pw = $('pw').value;
   $('loginBtn').disabled = true; $('loginErr').textContent = '';
   await load();
   $('loginBtn').disabled = false;
 });
 $('logout').onclick = () => {
   if (dirty() && !confirm('You have unsaved changes. Sign out and lose them?')) return;
-  sessionStorage.removeItem('cns-admin'); pw = ''; state = null; location.reload();
+  sessionStorage.removeItem('cns-admin'); sessionStorage.removeItem('cns-admin-user'); pw = ''; user = ''; state = null; location.reload();
 };
 
 async function load() {
@@ -222,7 +223,7 @@ async function load() {
     $('loginErr').textContent = r.error || 'Could not sign in.';
     return;
   }
-  sessionStorage.setItem('cns-admin', pw);
+  sessionStorage.setItem('cns-admin', pw); sessionStorage.setItem('cns-admin-user', user);
   state = toState(r.menu); sha = r.sha;
   original = JSON.stringify(toMenu(state));
   origCount = count();
@@ -440,7 +441,7 @@ function toast(text, btn, fn, isErr) {
 }
 
 /* already signed in this browser session? */
-if (pw) load();
+if (pw && user) load();
 })();
 </script>
 </body>

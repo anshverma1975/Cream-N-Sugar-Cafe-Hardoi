@@ -6,9 +6,11 @@
     POST /api/menu  -> { ok, sha, commit }  saves a new menu into menu-data.js on GitHub;
                                             Vercel then redeploys the site (about a minute).
 
-  Every request must send the admin password in the "x-admin-password" header.
+  Every request must send the admin username and password in the
+  "x-admin-user" and "x-admin-password" headers.
 
   Settings needed in Vercel (Project -> Settings -> Environment Variables):
+    ADMIN_USERNAME  the username for admin.html
     ADMIN_PASSWORD  the password for admin.html
     GITHUB_TOKEN    a fine-grained GitHub token for this repo only, with "Contents: Read and write"
     GITHUB_REPO     optional, default "anshverma1975/Cream-N-Sugar-Cafe-Hardoi"
@@ -138,12 +140,14 @@ function validate(menu) {
 async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
-  if (!process.env.ADMIN_PASSWORD || !process.env.GITHUB_TOKEN) {
-    return send(res, 503, { error: 'The admin page is not set up yet: add ADMIN_PASSWORD and GITHUB_TOKEN in Vercel → Settings → Environment Variables, then redeploy.' });
+  if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD || !process.env.GITHUB_TOKEN) {
+    return send(res, 503, { error: 'The admin page is not set up yet: add ADMIN_USERNAME, ADMIN_PASSWORD and GITHUB_TOKEN in Vercel → Settings → Environment Variables, then redeploy.' });
   }
-  if (!samePassword(req.headers['x-admin-password'] || '', process.env.ADMIN_PASSWORD)) {
+  const userOk = samePassword(String(req.headers['x-admin-user'] || '').trim().toLowerCase(), process.env.ADMIN_USERNAME.trim().toLowerCase());
+  const passOk = samePassword(req.headers['x-admin-password'] || '', process.env.ADMIN_PASSWORD);
+  if (!userOk || !passOk) {
     await sleep(900);                                           // slows down password guessing
-    return send(res, 401, { error: 'Wrong password.' });
+    return send(res, 401, { error: 'Wrong username or password.' });
   }
   try {
     if (req.method === 'GET') {
