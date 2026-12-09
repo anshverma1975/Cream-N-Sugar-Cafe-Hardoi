@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 Cream N Sugar, Hardoi. All rights reserved.
+  No part of this website's code, design or content may be copied, reused or
+  adapted without written permission. See the LICENSE file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Menu admin · Cream N Sugar</title>
+<meta name="theme-color" content="#1f3936">
+<style>
+:root{
+  --bg:#f6f1ea; --paper:#fffdf9; --ink:#2f3f3e; --soft:#6f7b78; --line:rgba(47,63,62,.14);
+  --teal:#1f3936; --teal2:#2b4c48; --tan:#b98b57; --red:#b5483d; --green:#3f8a63; --hl:#fff4d6;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent;padding-bottom:110px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#2b4c48,#1f3936 55%,#132422)}
+.card{width:100%;max-width:360px;background:var(--paper);border-radius:18px;padding:28px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);text-align:center}
+.card .logo{width:64px;height:64px;margin:0 auto 12px}
+.card h1{font-family:var(--serif);font-weight:normal;font-size:26px;color:var(--teal)}
+.card p{color:var(--soft);font-size:13.5px;margin:4px 0 18px}
+.field{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;font-size:16px;outline:none}
+.field:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,57,54,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.ghost{border:1px solid var(--line);background:var(--paper)}
+.btn.warn{color:var(--red)}
+.card .btn{width:100%;margin-top:12px;height:48px}
+.err{color:var(--red);font-size:13.5px;margin-top:12px;min-height:18px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,241,234,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.top .logo{width:34px;height:34px;flex:none}
+.top h1{flex:1;font-family:var(--serif);font-weight:normal;font-size:20px;color:var(--teal);line-height:1.1}
+.top h1 small{display:block;font-family:var(--sans);font-size:11px;color:var(--soft);letter-spacing:.04em}
+.top a.lk{font-size:13px;font-weight:600;color:var(--teal);text-decoration:none;padding:8px 6px}
+.tools{display:flex;gap:8px;padding:12px 0}
+.tools .field{flex:1;height:44px}
+
+/* sections */
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.sec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.sec>summary::-webkit-details-marker{display:none}
+.sec .thumb{width:44px;height:44px;border-radius:50%;flex:none;background:#dfe9e5 center/cover;border:2px solid #fff;box-shadow:0 3px 8px -4px rgba(0,0,0,.4)}
+.sec .tt{flex:1;min-width:0}
+.sec .tt b{display:block;font-family:var(--serif);font-weight:normal;font-size:19px;color:var(--teal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec .tt span{font-size:12.5px;color:var(--soft)}
+.chev{width:18px;height:18px;transition:transform .2s;color:var(--soft)}
+.sec[open] .chev{transform:rotate(90deg)}
+.sbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px;padding-top:14px}
+label.lb{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--soft);margin-bottom:4px}
+.in{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:16px;outline:none}
+.in:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,57,54,.1)}
+.in.bad{border-color:var(--red);background:#fff4f2}
+.secacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mini{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.mini svg{width:15px;height:15px;flex:none}
+.mini[disabled],.ib[disabled]{opacity:.3;pointer-events:none}
+.mini.del{color:var(--red)}
+.mini.add{color:var(--teal);border-style:dashed}
+
+.cat{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px}
+.cathead{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.cathead .in{height:38px;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--tan)}
+.ib{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;color:var(--soft)}
+.ib:active{background:rgba(0,0,0,.06)}
+.ib.del{color:var(--red)}
+.ib svg{width:18px;height:18px}
+.dish{display:grid;grid-template-columns:1fr 92px 36px;gap:6px;align-items:center;padding:4px 0}
+.dish .in{height:40px}
+.price{position:relative}
+.price::before{content:"₹";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:15px}
+.price .in{padding-left:24px;text-align:right;font-variant-numeric:tabular-nums}
+.price .in.changed{background:var(--hl);border-color:#e2c16f}
+.dish.new .in:first-child{background:#f1f8f4}
+.was{grid-column:2;font-size:11px;color:#9a7a2c;text-align:right;margin-top:-2px}
+.acts{grid-column:1/-1;display:flex;gap:6px;padding:4px 0 8px}
+.dish.match .in:first-child{box-shadow:0 0 0 2px #e2c16f}
+
+/* save bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--teal);color:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 30px -10px rgba(0,0,0,.4)}
+.bar.show{transform:none}
+.bar .wrap{display:flex;align-items:center;gap:10px}
+.bar .msg{flex:1;font-size:14px;line-height:1.3}
+.bar .msg small{display:block;opacity:.7;font-size:12px}
+.bar .btn.pri{background:#c9a171;color:#1f3936}
+.bar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+
+.toast{position:fixed;left:50%;top:70px;z-index:40;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#1f3936;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;max-width:92vw;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:all .3s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast.err{background:var(--red)}
+.toast button{color:#c9a171;font-weight:700;margin-left:10px;text-decoration:underline}
+.loading{padding:60px 0;text-align:center;color:var(--soft)}
+.help{font-size:12.5px;color:var(--soft);margin:4px 0 14px}
+@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#e7a9a3"/><circle cx="50" cy="50" r="45.5" fill="#2e2725"/><text x="50" y="41" text-anchor="middle" font-size="19" fill="#fff" font-family="Georgia,serif" font-style="italic">Cream</text><line x1="20" y1="51" x2="40" y2="51" stroke="#fff"/><line x1="60" y1="51" x2="80" y2="51" stroke="#fff"/><text x="50" y="57" text-anchor="middle" font-size="14" fill="#7fc79a" font-family="Georgia,serif" font-style="italic">N</text><text x="50" y="77" text-anchor="middle" font-size="19" fill="#fff" font-family="Georgia,serif" font-style="italic">Sugar</text></symbol>
+  <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+</defs></svg>
+
+<!-- ============ LOGIN ============ -->
+<section class="login" id="loginView">
+  <form class="card" id="loginForm" autocomplete="on">
+    <svg class="logo"><use href="#logo"/></svg>
+    <h1>Menu admin</h1>
+    <p>Edit dishes and prices on the Cream N Sugar menu.</p>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn pri" id="loginBtn" type="submit">Sign in</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</section>
+
+<!-- ============ EDITOR ============ -->
+<div id="editView" class="hide">
+  <header class="top">
+    <div class="wrap">
+      <svg class="logo"><use href="#logo"/></svg>
+      <h1>Menu editor<small id="sub">Loading…</small></h1>
+      <a class="lk" href="menu.html" target="_blank" rel="noopener">Live menu ↗</a>
+      <button class="lk" id="logout" style="font-weight:600;font-size:13px;color:var(--soft)">Sign out</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools"><input class="field" id="q" type="search" placeholder="Find a dish… e.g. paneer" autocomplete="off"></div>
+    <p class="help">Tap a section to open it. Change names or prices, then press <b>Save</b> at the bottom. Changed prices are highlighted.</p>
+    <div id="list"><p class="loading">Loading the menu…</p></div>
+    <button class="mini add" id="addSec" style="width:100%;height:46px;justify-content:center;margin-top:4px">+ Add a new section</button>
+  </main>
+</div>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="msg" id="barMsg">Unsaved changes</div>
+    <button class="btn ghost" id="discard">Discard</button>
+    <button class="btn pri" id="save">Save</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="menu-data.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const API = '/api/menu';
+
+let pw = sessionStorage.getItem('cns-admin') || '';
+let state = null;     // [{tag, icon, tint, photo, line, cats:[{name, items:[{name, price, img, was}]}]}]
+let original = '';    // JSON of the menu as loaded, to detect changes
+let origCount = 0;
+let sha = null, saving = false;
+const open = new Set();      // sections the user has expanded
+let actionsFor = null;       // dish whose move/delete buttons are showing
+
+/* ---------- convert between the saved format and the editing format ---------- */
+function toState(menu) {
+  return menu.map(g => ({tag: g.tag, icon: g.icon, tint: g.tint, photo: g.photo || '', line: g.line || '',
+    cats: Object.entries(g.cats).map(([name, items]) => ({name, items: items.map(it => ({name: it[0], price: String(it[1]), img: it[2] || '', was: it[1]}))}))}));
+}
+function toMenu(st) {
+  return st.map(g => {
+    const o = {tag: g.tag.trim(), icon: g.icon, tint: g.tint};
+    if (g.photo) o.photo = g.photo;
+    o.line = g.line.trim();
+    o.cats = {};
+    g.cats.forEach(c => { o.cats[c.name.trim()] = c.items.map(it => { const r = [it.name.trim(), Number(it.price)]; if (it.img) r.push(it.img); return r; }); });
+    return o;
+  });
+}
+
+/* ---------- talking to the server ---------- */
+async function api(method, body) {
+  const r = await fetch(API, {method, headers: {'x-admin-password': pw, ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store'});
+  let j = {};
+  try { j = await r.json(); } catch (e) { j = {error: r.status === 404 ? 'The admin service is not available here. It only works on the live Vercel site.' : 'Unexpected reply from the server.'}; }
+  return {status: r.status, ...j};
+}
+
+/* ---------- login ---------- */
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  pw = $('pw').value;
+  $('loginBtn').disabled = true; $('loginErr').textContent = '';
+  await load();
+  $('loginBtn').disabled = false;
+});
+$('logout').onclick = () => {
+  if (dirty() && !confirm('You have unsaved changes. Sign out and lose them?')) return;
+  sessionStorage.removeItem('cns-admin'); pw = ''; state = null; location.reload();
+};
+
+async function load() {
+  const r = await api('GET').catch(() => ({status: 0, error: 'Could not reach the server. Check your internet connection.'}));
+  if (r.status !== 200) {
+    if (r.status === 401) sessionStorage.removeItem('cns-admin');
+    $('loginView').classList.remove('hide'); $('editView').classList.add('hide');
+    $('loginErr').textContent = r.error || 'Could not sign in.';
+    return;
+  }
+  sessionStorage.setItem('cns-admin', pw);
+  state = toState(r.menu); sha = r.sha;
+  original = JSON.stringify(toMenu(state));
+  origCount = count();
+  $('loginView').classList.add('hide'); $('editView').classList.remove('hide');
+  render(); update();
+}
+
+/* ---------- helpers ---------- */
+const count = () => state.reduce((s, g) => s + g.cats.reduce((x, c) => x + c.items.length, 0), 0);
+const dirty = () => state && JSON.stringify(toMenu(state)) !== original;
+const thumb = key => key && typeof photo === 'function' ? `background-image:url('${photo(key, 120)}')` : '';
+function problems() {
+  const p = [];
+  const tags = new Set();
+  state.forEach(g => {
+    if (!g.tag.trim()) p.push('A section has no name.');
+    if (tags.has(g.tag.trim().toLowerCase())) p.push(`Two sections are called "${g.tag.trim()}".`);
+    tags.add(g.tag.trim().toLowerCase());
+    if (!g.cats.length) p.push(`"${g.tag}" has no dishes.`);
+    const cn = new Set();
+    g.cats.forEach(c => {
+      if (!c.name.trim()) p.push(`A sub-heading in "${g.tag}" has no name.`);
+      if (cn.has(c.name.trim().toLowerCase())) p.push(`"${g.tag}" has two sub-headings called "${c.name.trim()}".`);
+      cn.add(c.name.trim().toLowerCase());
+      if (!c.items.length) p.push(`"${c.name || 'A sub-heading'}" in "${g.tag}" has no dishes.`);
+      c.items.forEach(it => {
+        if (!it.name.trim()) p.push(`A dish in "${c.name}" has no name.`);
+        if (!/^\d{1,5}$/.test(it.price.trim())) p.push(`"${it.name || 'A dish'}" needs a price in whole rupees.`);
+      });
+    });
+  });
+  return p;
+}
+function summary() {
+  let prices = 0, added = 0, kept = 0;
+  state.forEach(g => g.cats.forEach(c => c.items.forEach(it => {
+    if (it.was === undefined) added++; else { kept++; if (String(it.was) !== it.price.trim()) prices++; }
+  })));
+  const removed = origCount - kept;
+  const parts = [];
+  if (prices) parts.push(`${prices} price${prices > 1 ? 's' : ''} changed`);
+  if (added) parts.push(`${added} dish${added > 1 ? 'es' : ''} added`);
+  if (removed) parts.push(`${removed} dish${removed > 1 ? 'es' : ''} removed`);
+  return parts.join(', ') || 'names or order changed';
+}
+
+/* ---------- drawing the editor ---------- */
+const svg = (id, cls = '') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+function render() {
+  const term = $('q').value.trim().toLowerCase();
+  const photoKeys = typeof PHOTO_IDS === 'object' ? Object.keys(PHOTO_IDS) : [];
+  let html = '';
+  state.forEach((g, gi) => {
+    const n = g.cats.reduce((x, c) => x + c.items.length, 0);
+    const hit = term && (g.tag.toLowerCase().includes(term) || g.cats.some(c => c.items.some(it => it.name.toLowerCase().includes(term))));
+    if (term && !hit) return;
+    const isOpen = open.has(gi) || !!term;
+    html += `<details class="sec" data-g="${gi}" ${isOpen ? 'open' : ''}>
+      <summary><span class="thumb" style="${thumb(g.photo)}"></span><span class="tt"><b>${esc(g.tag || 'New section')}</b><span>${n} dish${n === 1 ? '' : 'es'}</span></span>${svg('right', 'chev')}</summary>
+      <div class="sbody">
+        <div class="grid2">
+          <div><label class="lb">Section name</label><input class="in" data-f="tag" value="${esc(g.tag)}" maxlength="40"></div>
+          <div><label class="lb">Tagline</label><input class="in" data-f="line" value="${esc(g.line)}" maxlength="80" placeholder="e.g. Hot cups and tall cold glasses."></div>
+          <div><label class="lb">Photo</label><select class="in" data-f="photo"><option value="">No photo</option>${photoKeys.map(k => `<option value="${esc(k)}" ${k === g.photo ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></div>
+        </div>
+        <div class="secacts">
+          <button class="mini" data-a="secUp" ${gi === 0 ? 'disabled' : ''}>${svg('up')} Move up</button>
+          <button class="mini" data-a="secDown" ${gi === state.length - 1 ? 'disabled' : ''}>${svg('down')} Move down</button>
+          <button class="mini del" data-a="secDel">${svg('x')} Delete section</button>
+        </div>`;
+    g.cats.forEach((c, ci) => {
+      html += `<div class="cat" data-c="${ci}">
+        <div class="cathead"><input class="in" data-f="cat" value="${esc(c.name)}" maxlength="40" aria-label="Sub-heading name">
+          <button class="ib" data-a="catUp" aria-label="Move sub-heading up" ${ci === 0 ? 'disabled' : ''}>${svg('up')}</button>
+          <button class="ib" data-a="catDown" aria-label="Move sub-heading down" ${ci === g.cats.length - 1 ? 'disabled' : ''}>${svg('down')}</button>
+          <button class="ib del" data-a="catDel" aria-label="Delete sub-heading">${svg('x')}</button></div>`;
+      c.items.forEach((it, ii) => {
+        const match = term && it.name.toLowerCase().includes(term);
+        const changed = it.was !== undefined && String(it.was) !== it.price.trim();
+        const key = `${gi}.${ci}.${ii}`;
+        html += `<div class="dish${it.was === undefined ? ' new' : ''}${match ? ' match' : ''}" data-i="${ii}">
+          <input class="in" data-f="name" value="${esc(it.name)}" maxlength="60" aria-label="Dish name" placeholder="Dish name">
+          <span class="price"><input class="in${changed ? ' changed' : ''}" data-f="price" value="${esc(it.price)}" inputmode="numeric" pattern="[0-9]*" maxlength="5" aria-label="Price in rupees"></span>
+          <button class="ib" data-a="dishMore" aria-label="More options for ${esc(it.name)}">${svg('dots')}</button>
+          ${changed ? `<span class="was">was ₹${it.was}</span>` : ''}
+          ${actionsFor === key ? `<div class="acts">
+            <button class="mini" data-a="dishUp" ${ii === 0 ? 'disabled' : ''}>${svg('up')} Up</button>
+            <button class="mini" data-a="dishDown" ${ii === c.items.length - 1 ? 'disabled' : ''}>${svg('down')} Down</button>
+            <button class="mini del" data-a="dishDel">${svg('x')} Delete dish</button></div>` : ''}
+        </div>`;
+      });
+      html += `<button class="mini add" data-a="dishAdd" style="margin-top:6px">+ Add dish</button></div>`;
+    });
+    html += `<button class="mini add" data-a="catAdd" style="margin-top:16px">+ Add sub-heading</button></div></details>`;
+  });
+  $('list').innerHTML = html || '<p class="loading">No dishes match that search.</p>';
+}
+
+/* save bar + header text */
+function update() {
+  const d = dirty();
+  $('sub').textContent = `${state.length} sections · ${count()} dishes`;
+  const p = problems();
+  $('bar').classList.toggle('show', d);
+  $('save').disabled = !d || p.length > 0 || saving;
+  $('barMsg').innerHTML = p.length ? `<b>Fix before saving:</b><small>${esc(p[0])}</small>` : `<b>Unsaved changes</b><small>${esc(summary())}</small>`;
+}
+
+/* ---------- editing ---------- */
+const where = el => {
+  const s = el.closest('[data-g]'), c = el.closest('[data-c]'), d = el.closest('[data-i]');
+  return {g: s ? +s.dataset.g : -1, c: c ? +c.dataset.c : -1, i: d ? +d.dataset.i : -1};
+};
+const swap = (a, i, j) => { [a[i], a[j]] = [a[j], a[i]]; };
+
+$('list').addEventListener('input', e => {
+  const el = e.target, f = el.dataset.f; if (!f) return;
+  const {g, c, i} = where(el);
+  if (f === 'tag') { state[g].tag = el.value; el.closest('.sec').querySelector('.tt b').textContent = el.value || 'New section'; }
+  if (f === 'line') state[g].line = el.value;
+  if (f === 'photo') { state[g].photo = el.value; el.closest('.sec').querySelector('.thumb').style.cssText = thumb(el.value); }
+  if (f === 'cat') state[g].cats[c].name = el.value;
+  if (f === 'name') state[g].cats[c].items[i].name = el.value;
+  if (f === 'price') {
+    el.value = el.value.replace(/\D/g, '').slice(0, 5);
+    const it = state[g].cats[c].items[i]; it.price = el.value;
+    el.classList.toggle('changed', it.was !== undefined && String(it.was) !== it.price);
+    el.classList.toggle('bad', !/^\d{1,5}$/.test(it.price));
+  }
+  if (f === 'tag' || f === 'name' || f === 'cat') el.classList.toggle('bad', !el.value.trim());
+  update();
+});
+$('list').addEventListener('change', e => { if (e.target.dataset.f === 'photo') update(); });
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  e.preventDefault();
+  const a = b.dataset.a, {g, c, i} = where(b);
+  const G = state[g], C = G && G.cats[c];
+  if (a === 'secUp') { swap(state, g, g - 1); open.delete(g); open.add(g - 1); }
+  if (a === 'secDown') { swap(state, g, g + 1); open.delete(g); open.add(g + 1); }
+  if (a === 'secDel') { if (!confirm(`Delete the whole "${G.tag}" section and all its dishes?`)) return; state.splice(g, 1); open.clear(); }
+  if (a === 'catUp') swap(G.cats, c, c - 1);
+  if (a === 'catDown') swap(G.cats, c, c + 1);
+  if (a === 'catDel') { if (C.items.length && !confirm(`Delete "${C.name}" and its ${C.items.length} dishes?`)) return; G.cats.splice(c, 1); }
+  if (a === 'catAdd') { G.cats.push({name: 'New sub-heading', items: [{name: '', price: ''}]}); }
+  if (a === 'dishAdd') { C.items.push({name: '', price: ''}); actionsFor = null; render(); update(); focusLast(g, c); return; }
+  if (a === 'dishMore') { const k = `${g}.${c}.${i}`; actionsFor = actionsFor === k ? null : k; render(); return; }
+  if (a === 'dishUp') { swap(C.items, i, i - 1); actionsFor = `${g}.${c}.${i - 1}`; }
+  if (a === 'dishDown') { swap(C.items, i, i + 1); actionsFor = `${g}.${c}.${i + 1}`; }
+  if (a === 'dishDel') { const it = C.items.splice(i, 1)[0]; actionsFor = null; toast(`Removed “${it.name || 'dish'}”.`, 'Undo', () => { C.items.splice(i, 0, it); render(); update(); }); }
+  render(); update();
+});
+function focusLast(g, c) {
+  const cat = document.querySelector(`.sec[data-g="${g}"] .cat[data-c="${c}"]`);
+  const ins = cat && cat.querySelectorAll('.dish input[data-f="name"]');
+  if (ins && ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].scrollIntoView({block: 'center', behavior: 'smooth'}); }
+}
+/* remember which sections are open */
+$('list').addEventListener('toggle', e => {
+  const s = e.target.closest && e.target.closest('.sec'); if (!s || $('q').value.trim()) return;
+  s.open ? open.add(+s.dataset.g) : open.delete(+s.dataset.g);
+}, true);
+
+$('addSec').onclick = () => {
+  state.push({tag: 'New section', icon: 'i-plate', tint: '#efe4d4', photo: '', line: '', cats: [{name: 'Dishes', items: [{name: '', price: ''}]}]});
+  open.add(state.length - 1); $('q').value = '';
+  render(); update();
+  const last = document.querySelector(`.sec[data-g="${state.length - 1}"]`);
+  last.scrollIntoView({behavior: 'smooth', block: 'start'}); last.querySelector('[data-f="tag"]').select();
+};
+
+let qt;
+$('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { actionsFor = null; render(); }, 120); });
+
+/* ---------- save / discard ---------- */
+$('discard').onclick = () => {
+  if (!confirm('Throw away all unsaved changes?')) return;
+  state = toState(JSON.parse(original)); actionsFor = null; render(); update();
+};
+$('save').onclick = async () => {
+  const p = problems(); if (p.length) return toast(p[0], null, null, true);
+  const sum = summary();
+  if (!confirm(`Save these changes to the live menu?\n\n${sum}`)) return;
+  saving = true; update(); $('save').textContent = 'Saving…';
+  const r = await api('POST', {menu: toMenu(state), sha, summary: sum}).catch(() => ({status: 0, error: 'Could not reach the server. Check your internet connection.'}));
+  saving = false; $('save').textContent = 'Save';
+  if (r.status === 200) {
+    sha = r.sha;
+    state = toState(toMenu(state));           // the saved prices become the new "was"
+    original = JSON.stringify(toMenu(state)); origCount = count();
+    actionsFor = null; render(); update();
+    toast(r.unchanged ? 'Nothing to save — the menu is already up to date.' : 'Saved! The live menu will update in about a minute.');
+  } else if (r.status === 401) {
+    toast('Your session expired. Please sign in again.', null, null, true);
+    sessionStorage.removeItem('cns-admin');
+  } else if (r.status === 409) {
+    toast(r.error, 'Reload', () => { if (!dirty() || confirm('Reloading will lose your unsaved changes. Continue?')) load(); }, true);
+    update();
+  } else {
+    toast(r.error || 'Could not save. Please try again.', null, null, true); update();
+  }
+};
+
+addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- toast ---------- */
+let tt;
+function toast(text, btn, fn, isErr) {
+  const t = $('toast');
+  t.innerHTML = esc(text) + (btn ? ` <button>${esc(btn)}</button>` : '');
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  if (btn) t.querySelector('button').onclick = () => { t.classList.remove('show'); fn(); };
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), btn ? 6000 : 3500);
+}
+
+/* already signed in this browser session? */
+if (pw) load();
+})();
+</script>
+</body>
+</html>
