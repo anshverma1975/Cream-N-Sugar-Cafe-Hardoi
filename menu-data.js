@@ -70,9 +70,6 @@ const MENU = [
     "Indian Specialities": [["Handi Paneer",299], ["Kadhai Paneer",260], ["Shahi Paneer",299], ["Paneer Butter Masala",310], ["Paneer Do Pyaza",250], ["Matar Paneer",250], ["Punjabi Paneer",299], ["Mushroom Masala",260], ["Matar Mushroom",250], ["Dum Aloo Kashmiri",260], ["Dum Aloo Stuffed",290], ["Malai Kofta",260], ["Veg Kofta",240], ["Mix Veg",199], ["Jeera Aloo",180], ["Punjabi Dal Tadka",250], ["Dal Makhani",260], ["Dal Fry",220]],
     "Rice & Curd": [["Plain Rice",150], ["Jeera Rice",160], ["Matar Pulao",210], ["Boondi Raita",120], ["Mix Veg Raita",140], ["Fruit Raita",199], ["Simple Curd",99]],
     "Breads": [["Tandoori Roti (Plain)",30], ["Tandoori Roti (Butter)",35], ["Naan (Plain)",40], ["Naan (Butter)",50], ["Missi Roti",40], ["Garlic Naan",60]]
-  }},
-  {"tag": "Test", "icon": "i-plate", "tint": "#efe4d4", "line": "asdas", "cats": {
-    "Dishes": [["asdas",1500]]
   }}
 ];
 /* MENU-END */
